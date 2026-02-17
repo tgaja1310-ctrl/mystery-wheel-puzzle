@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Game Feedback</title>
+    <style>
+
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:Arial;
+            background: linear-gradient(135deg,#ff9ecf,#c084fc);
+        }
+
+        .card{
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            text-align:center;
+            width:350px;
+        }
+
+        h1{
+            color:#7b2cbf;
+        }
+
+        .info{
+            margin:15px 0;
+            font-size:18px;
+        }
+
+        .highlight{
+            font-weight:bold;
+            color:#ff4da6;
+        }
+
+        button{
+            margin-top:25px;
+            padding:10px 20px;
+            border:none;
+            border-radius:8px;
+            background:#7b2cbf;
+            color:white;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#5a189a;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🎉 Congratulations!</h1>
+
+    <div class="info">
+        🏅 Title: 
+        <span class="highlight" id="title"></span>
+    </div>
+
+    <div class="info">
+        ⏱ Time Taken:
+        <span class="highlight" id="time"></span> sec
+    </div>
+
+    <button onclick="playAgain()">🔄 Play Again</button>
+
+</div>
+
+<script>
+
+let storedTime = localStorage.getItem("timeSpent");
+let timeValue = storedTime ? parseInt(storedTime) : 0;
+
+// Show Time
+document.getElementById("time").innerText = timeValue;
+
+// Decide Title Based on Time
+let title = "";
+
+if(timeValue <= 120){
+    title = "🏆 Math Champion";
+}
+else if(timeValue <= 300){
+    title = "🎯 Math Explorer";
+}
+else if(timeValue <= 600){
+    title = "📘 Math Learner";
+}
+else{
+    title = "✨ Keep Practicing";
+}
+
+document.getElementById("title").innerText = title;
+
+
+function playAgain(){
+    localStorage.clear();
+    window.location.href="./index.html";
+}
+
+</script>
+
+</body>
+</html>

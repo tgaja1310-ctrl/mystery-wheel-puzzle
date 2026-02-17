@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mystery Wheel Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Mystery Wheel Puzzle 🎡</h1>
+
+<div class="hint-section">
+
+    <button onclick="toggleHint(1)">Hint 1</button>
+    <div id="hint1" class="hint hidden">🔢 It is a two-digit number.</div>
+
+    <button onclick="toggleHint(2)">Hint 2</button>
+    <div id="hint2" class="hint hidden">➗ It is divisible by 3.</div>
+
+    <button onclick="toggleHint(3)">Hint 3</button>
+    <div id="hint3" class="hint hidden">
+        ⬆ Greater than 10 and ⬇ Less than 15.
+    </div>
+
+</div>
+
+<!-- ✅ TIMER MOVED HERE -->
+<div id="timer"></div>
+
+<!-- WHEELS -->
+<div class="wheel-wrapper">
+
+    <div id="wheel1" class="wheel outer"></div>
+    <div id="wheel2" class="wheel middle"></div>
+    <div id="wheel3" class="wheel inner"></div>
+
+</div>
+
+<div id="liveNumbers"></div>
+
+<br>
+
+<!-- CONTROLS -->
+<div class="controls">
+    <button onclick="spinStep(1,'left')">Spin1 ⬅</button>
+    <button onclick="spinStep(1,'right')">Spin1 ➡</button>
+
+    <button onclick="spinStep(2,'left')">Spin2 ⬅</button>
+    <button onclick="spinStep(2,'right')">Spin2 ➡</button>
+
+    <button onclick="spinStep(3,'left')">Spin3 ⬅</button>
+    <button onclick="spinStep(3,'right')">Spin3 ➡</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
